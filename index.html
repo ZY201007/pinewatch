@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#162d2b">
+  <title>松火营地 · Pinewatch</title>
+  <link rel="icon" href="pine.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="camp.css">
+</head>
+<body>
+  <canvas id="forest" aria-label="松火营地，点击地面移动，点击树木、岩石或浆果丛采集。"></canvas>
+  <main>
+    <section id="profile" class="plate">
+      <div class="title"><img src="pine.svg" alt=""><h1>松火营地<small>PINEWATCH</small></h1></div>
+      <div class="meter hp" title="生命值。进食可恢复，归零时挑战结束。"><i data-icon="heart"></i><div><b id="hp"></b></div><span id="hpValue"></span></div>
+      <div class="meter food" title="饱食度。吃浆果或喝热果汤补充。"><i data-icon="food"></i><div><b id="food"></b></div><span id="foodValue"></span></div>
+    </section>
+    <div id="sky">
+      <section class="plate time">
+        <div id="sun"></div>
+        <div><b id="day"></b><span id="remaining"></span></div>
+        <button data-action="speed" title="切换时间流速〔T〕" aria-label="切换时间流速" id="speed">1×</button>
+      </section>
+      <nav class="plate">
+        <button data-action="help" title="生存手册〔H〕" aria-label="生存手册"><i data-icon="book"></i></button>
+        <button data-action="sound" title="音效开关〔M〕" aria-label="音效开关" id="sound"></button>
+        <button data-action="pause" title="暂停或存档〔Esc〕" aria-label="暂停或存档"><i data-icon="pause"></i></button>
+      </nav>
+    </div>
+    <aside id="mission" class="plate">
+      <div id="mapWrap">
+        <canvas id="map" width="412" height="245" aria-label="营地图，白点为自己，黄点为巡林箱，红点为狼" title="点击小地图前往目的地"></canvas>
+        <b id="north">N<i data-icon="north"></i></b>
+      </div>
+      <div id="quest">
+        <div class="goalLine"><i data-icon="flag"></i><strong id="goal"></strong><span id="step"></span></div>
+        <p id="description"></p>
+        <div id="needs"></div>
+        <button id="navigate" data-action="navigate" hidden></button>
+      </div>
+    </aside>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="placeActions" hidden>
+      <button class="plate" data-action="drop">放置 <kbd>E</kbd></button>
+      <button class="plate" data-action="cancel">取消 <kbd>Esc</kbd></button>
+    </div>
+    <div id="footer">
+      <section id="bag" class="plate"></section>
+      <div id="center">
+        <div id="hint" class="plate">WASD 移动　按住 E 采集　或直接点选资源</div>
+        <section id="belt" class="plate" aria-label="配方快捷栏"></section>
+      </div>
+      <section id="actions" class="plate">
+        <button data-action="eat" title="吃一颗浆果，恢复 18 饱食和 4 生命">
+          <img id="eatIcon" alt=""><span>进食</span><kbd>F</kbd>
+        </button>
+        <button data-action="use" id="use" title="采集或互动"><i data-icon="hand"></i><span>互动</span><kbd>E</kbd></button>
+        <button data-action="attack" title="近身攻击"><i data-icon="sword"></i><span>攻击</span><kbd>空格</kbd></button>
+      </section>
+    </div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <noscript>请启用 JavaScript 运行松火营地。</noscript>
+  <script src="forest.js"></script>
+  <script src="art.js"></script>
+  <script src="camp.js"></script>
+</body>
+</html>
